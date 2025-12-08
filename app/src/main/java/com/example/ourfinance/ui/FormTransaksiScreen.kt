@@ -22,7 +22,8 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun FormTransaksiScreen(
-    viewModel: TransaksiViewModel
+    viewModel: TransaksiViewModel,
+    onRequestLocation: () -> Unit
 ) {
     val state = viewModel.uiState.value
 
@@ -65,6 +66,21 @@ fun FormTransaksiScreen(
             label = { Text("Deskripsi") },
             modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(Modifier.height(24.dp))
+
+        Button(
+            onClick = { onRequestLocation() },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Ambil Lokasi")
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        if (state.latitude != null && state.longitude != null) {
+            Text("Lokasi: ${state.latitude}, ${state.longitude}")
+        }
 
         Spacer(Modifier.height(24.dp))
 

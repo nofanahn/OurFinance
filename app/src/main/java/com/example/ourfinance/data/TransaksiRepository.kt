@@ -22,9 +22,11 @@ class TransaksiRepository(
 }
 
 // Helper mapping
-fun Transaksi.toMap(): Map<String, Any> = mapOf(
+fun Transaksi.toMap(): Map<String, Any?> = mapOf(
     "nominal" to nominal,
     "tipe" to tipe,
     "deskripsi" to deskripsi,
     "tanggal" to tanggal,
+    "latitude" to latitude,
+    "longitude" to longitude
 )

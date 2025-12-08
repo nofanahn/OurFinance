@@ -18,7 +18,8 @@ sealed class Screen(val route: String) {
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
-    viewModel: TransaksiViewModel
+    viewModel: TransaksiViewModel,
+    onRequestLocation: () -> Unit
 ) {
     NavHost(
         navController = navController,
@@ -32,7 +33,10 @@ fun AppNavGraph(
         }
 
         composable(Screen.FormTransaksi.route) {
-            FormTransaksiScreen(viewModel)
+            FormTransaksiScreen(
+                viewModel = viewModel,
+                onRequestLocation = onRequestLocation
+            )
         }
 
         composable(Screen.ListTransaksi.route) {

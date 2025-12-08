@@ -13,7 +13,8 @@ object DatabaseModule {
                 context,
                 AppDatabase::class.java,
                 "transaksi_db"
-            ).build()
+            ).fallbackToDestructiveMigration()
+                .build()
         }
         return db!!
     }

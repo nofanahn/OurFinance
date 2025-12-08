@@ -6,6 +6,8 @@ data class TransaksiUiState(
     val nominal: String = "",
     val tipe: String = "pemasukan",
     val deskripsi: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null,
     val isLoading: Boolean = false,
     val success: Boolean = false,
     val error: String? = null,

@@ -11,4 +11,6 @@ data class Transaksi(
     val tipe: String, // "pemasukan" atau "pengeluaran"
     val deskripsi: String,
     val tanggal: Long = System.currentTimeMillis(),
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )

@@ -32,6 +32,13 @@ class TransaksiViewModel(
         }
     }
 
+    fun setLocation(lat: Double?, lon: Double?) {
+        uiState.value = uiState.value.copy(
+            latitude = lat,
+            longitude = lon
+        )
+    }
+
     fun clearMessage() {
         uiState.value = uiState.value.copy(
             success = false,
@@ -54,7 +61,9 @@ class TransaksiViewModel(
                 Transaksi(
                     nominal = state.nominal.toInt(),
                     tipe = state.tipe,
-                    deskripsi = state.deskripsi
+                    deskripsi = state.deskripsi,
+                    latitude = state.latitude,
+                    longitude = state.longitude
                 )
             )
 
