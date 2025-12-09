@@ -12,6 +12,5 @@ data class TransaksiUiState(
     val isLoading: Boolean = false,
     val success: Boolean = false,
     val error: String? = null,
-    val listTransaksi: List<Transaksi> = emptyList(),
-
+    val listTransaksi: List<Transaksi> = emptyList()
 )
