@@ -73,13 +73,13 @@ fun FormTransaksiScreen(
             onClick = { onRequestLocation() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Ambil Lokasi")
+            Text("Update Lokasi")
         }
 
         Spacer(Modifier.height(24.dp))
 
         if (state.latitude != null && state.longitude != null) {
-            Text("Lokasi: ${state.latitude}, ${state.longitude}")
+            Text("Lokasi Saat ini: ${state.latitude}, ${state.longitude}")
         }
 
         Spacer(Modifier.height(24.dp))

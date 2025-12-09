@@ -6,6 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.navigation.compose.rememberNavController
+import com.example.ourfinance.data.AuthPreferences
+import com.example.ourfinance.data.AuthViewModel
 import com.example.ourfinance.data.DatabaseModule
 import com.example.ourfinance.data.TransaksiRepository
 import com.example.ourfinance.data.TransaksiViewModel
@@ -23,13 +25,16 @@ class MainActivity : ComponentActivity() {
         val db = DatabaseModule.provideDatabase(this)
         val firestore = FirebaseFirestore.getInstance()
         val repo = TransaksiRepository(db.transaksiDao(), firestore)
-        val viewModel = TransaksiViewModel(repo)
+        val pref = AuthPreferences(this)
+        val viewModel = TransaksiViewModel(repo, pref)
+        val authVm = AuthViewModel(pref)
 
         // Launcher minta izin lokasi
         val launcher = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         ) { granted ->
-            if (granted) getLocation(viewModel)
+            if (granted) getLocation(viewModel, authVm)
+
         }
 
         setContent {
@@ -38,6 +43,7 @@ class MainActivity : ComponentActivity() {
             AppNavGraph(
                 navController = navController,
                 viewModel = viewModel,
+                authViewModel = authVm,
                 onRequestLocation = {
                     launcher.launch(locationPermission)
                 }
@@ -45,14 +51,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Fungsi ambil lokasi (harus di luar onCreate)
-    private fun getLocation(viewModel: TransaksiViewModel) {
+    private fun getLocation(
+        transaksiVm: TransaksiViewModel,
+        authVm: AuthViewModel
+    ) {
         val provider = LocationServices.getFusedLocationProviderClient(this)
 
         provider.lastLocation.addOnSuccessListener { loc ->
             if (loc != null) {
-                viewModel.setLocation(loc.latitude, loc.longitude)
+                // lokasi untuk transaksi
+                transaksiVm.setLocation(loc.latitude, loc.longitude)
+
+                // lokasi untuk login radius check
+                authVm.setLocation(loc.latitude, loc.longitude)
+            } else {
+                // lokasi null → kirim error ke UI
+                authVm.setError("Lokasi tidak terbaca. Coba ulangi.")
             }
         }
     }
+
 }

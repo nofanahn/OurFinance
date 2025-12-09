@@ -50,6 +50,7 @@ fun ListTransaksiScreen(viewModel: TransaksiViewModel) {
                     elevation = CardDefaults.cardElevation(4.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
+                        Text("Diinput oleh: ${item.namaInput ?: "-"}")
                         Text("Nominal: ${item.nominal}")
                         Text("Tipe: ${item.tipe}")
                         Text("Deskripsi: ${item.deskripsi}")

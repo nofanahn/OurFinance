@@ -7,11 +7,20 @@ import com.example.ourfinance.ui.TransaksiUiState
 import kotlinx.coroutines.launch
 
 class TransaksiViewModel(
-    private val repo: TransaksiRepository
+    private val repo: TransaksiRepository,
+    private val pref: AuthPreferences
 ) : ViewModel() {
 
     var uiState = mutableStateOf(TransaksiUiState())
         private set
+
+    init {
+        viewModelScope.launch {
+            pref.authFlow.collect { (name, _, _) ->
+                uiState.value = uiState.value.copy(namaInput = name)
+            }
+        }
+    }
 
     fun onNominalChange(value: String) {
         uiState.value = uiState.value.copy(nominal = value)
@@ -59,6 +68,7 @@ class TransaksiViewModel(
 
             repo.tambahTransaksi(
                 Transaksi(
+                    namaInput = state.namaInput,
                     nominal = state.nominal.toInt(),
                     tipe = state.tipe,
                     deskripsi = state.deskripsi,

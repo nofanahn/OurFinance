@@ -23,6 +23,7 @@ class TransaksiRepository(
 
 // Helper mapping
 fun Transaksi.toMap(): Map<String, Any?> = mapOf(
+    "namaInput" to namaInput,
     "nominal" to nominal,
     "tipe" to tipe,
     "deskripsi" to deskripsi,

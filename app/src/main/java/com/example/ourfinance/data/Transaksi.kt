@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 data class Transaksi(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val namaInput: String? = null,
     val nominal: Int,
     val tipe: String, // "pemasukan" atau "pengeluaran"
     val deskripsi: String,

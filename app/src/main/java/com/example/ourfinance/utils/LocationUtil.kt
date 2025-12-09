@@ -12,12 +12,7 @@ fun getLocationName(context: Context, lat: Double, lon: Double): String {
         if (!result.isNullOrEmpty()) {
             val address = result[0]
 
-            // Ambil yang ringkas saja
-            address.subLocality ?:      // Nama kelurahan/kecamatan
-            address.locality ?:         // Kota / kabupaten
-            address.adminArea ?:        // Provinsi
-            address.countryName ?:      // Negara
-            "Lokasi tidak diketahui"
+            address.getAddressLine(0) ?: "Lokasi tidak diketahui"
         } else {
             "Lokasi tidak diketahui"
         }
